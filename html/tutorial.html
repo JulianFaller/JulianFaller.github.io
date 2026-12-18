@@ -1,88 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tutorial</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: 'Press Start 2P', cursive;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            background-color: black;
-            color: white;
-            flex-direction: column;
-        }
-
-        .image-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .images {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .image-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin: 10px;
-        }
-
-        .image-item img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 30px;
-        }
-
-        .game-start-button {
-            margin-top: 20px;
-            width: 140px;
-            height: 40px;
-            background-color: red;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-size: 24px;
-            font-weight: bold;
-            border-radius: 10px;
-        }
-    </style>
-</head>
-<body>
-    <div class="image-container">
-        <div class="images">
-            <div class="image-item">
-                <div>Red Samurai:</div>
-                <br></br>
-                <img src="/img/tutorial/Wasd_Tasten.png" alt="Red Samurai">
-            </div>
-            <div class="image-item">
-                <div>Blue Samurai:</div>
-                <br></br>
-                <img src="/img/tutorial/Pfeil_Tasten.png" alt="Blue Samurai">
-            </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Samurai Duel · Julian Faller</title>
+    <link rel="stylesheet" href="../css/site.css" />
+  </head>
+  <body>
+    <main class="wrap inner">
+      <a class="eyebrow" href="../index.html#projekte">Projekte</a>
+      <h1>Samurai Duel<span>.</span></h1>
+      <section class="panel feature fight">
+        <div class="eyebrow">Fighting Game</div>
+        <h2>Zwei Samurai, ein Duell.</h2>
+        <p class="lead">
+          Wer nach 60 Sekunden mehr Leben hat, gewinnt. Ein K. o. beendet das Duell sofort. Spielt
+          zu zweit an einer Tastatur oder auf dem Touchscreen.
+        </p>
+        <div class="actions">
+          <a class="btn" href="Spiel.html">Duell starten <i data-icon="arrow"></i></a>
         </div>
-        <a href="Spiel.html" class="game-start-button">Start</a>
-    </div>
-</body>
+      </section>
+      <div class="pair controls">
+        <div class="panel">
+          <h3>Spieler 1 · Rot</h3>
+          <p><kbd>A</kbd> <kbd>D</kbd> Laufen</p>
+          <p><kbd>W</kbd> Springen</p>
+          <p><kbd>S</kbd> Angreifen</p>
+        </div>
+        <div class="panel">
+          <h3>Spieler 2 · Blau</h3>
+          <p><kbd>←</kbd> <kbd>→</kbd> Laufen</p>
+          <p><kbd>↑</kbd> Springen</p>
+          <p><kbd>↓</kbd> Angreifen</p>
+        </div>
+      </div>
+    </main>
+    <footer class="wrap">© Julian Faller <a href="../html/Contact.html">Kontakt ↗</a></footer>
+    <script src="../js/site.js"></script>
+  </body>
 </html>

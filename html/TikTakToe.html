@@ -1,121 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tic Tac Toe</title>
-    <link rel="stylesheet" href="../css/TikTakToe.css">
-    <link rel="stylesheet" href="../css/SidebarStyle.css">
-    <link rel="stylesheet" href="../css/datetime.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200&family=Roboto+Serif&display=swap" rel="stylesheet">
-</head>
-
-<style>
-        body {
-            display: flex;
-            flex-direction: column;
-            margin: 20px;
-            padding: 0;
-            height: 100vh;
-            box-sizing: border-box;
-        }
-
-        h1 {
-            text-align: center;
-            margin: 20px auto;
-            background-color: white;
-            border-radius: 20px;
-            display: inline-block;
-            padding: 10px 20px;
-            box-shadow: 0 2px 9px rgba(0, 0, 0, 0.9);
-        }
-
-        
-        .content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-top: 20px;
-        }
-
-        a {
-            text-decoration: none;
-        }
-</style>
-
-<body>
-        <h1>Tic Tac Toe</h1>
-    <div id="board">
-        <div class="square" id="square0"></div>
-        <div class="square" id="square1"></div>
-        <div class="square" id="square2"></div>
-        <div class="square" id="square3"></div>
-        <div class="square" id="square4"></div>
-        <div class="square" id="square5"></div>
-        <div class="square" id="square6"></div>
-        <div class="square" id="square7"></div>
-        <div class="square" id="square8"></div>
-    </div>  
-    <div id="endGame">
-        <input type="button" value="Restart" id="restartButton" onclick="restartButton()"/>
-    </div>
-
-    <div class="brutalist-container">
-        <input
-          placeholder="TYPE HERE"
-          class="brutalist-input smooth-type"
-          type="text"
-          id="PlayerX"
-        />
-        <label class="brutalist-label">Player X</label>
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tic Tac Toe · Julian Faller</title>
+    <link rel="stylesheet" href="../css/site.css" />
+  </head>
+  <body>
+    <main class="wrap inner narrow">
+      <a class="eyebrow" href="../index.html#projekte">Projekte</a>
+      <h1>Tic Tac Toe<span>.</span></h1>
+      <div class="panel">
+        <div class="pair">
+          <label>Spieler X<input id="PlayerX" maxlength="24" placeholder="Name" /></label>
+          <label>Spieler O<input id="PlayerO" maxlength="24" placeholder="Name" /></label>
+        </div>
+        <strong role="status" id="turn"></strong>
+        <div id="board"></div>
+        <button class="btn" id="restart">Neue Runde</button>
       </div>
-
-      <div class="brutalist-container">
-        <input
-          placeholder="TYPE HERE"
-          class="brutalist-input smooth-type"
-          type="text"
-          id="PlayerO"
-        />
-        <label class="brutalist-label">Player O</label>
-    </div>
-
-
-
-    <div id="date" class="datetime"></div>
-    <div id="time" class="datetime"></div>
-
-        <!--Sidebar Button-->
-    <div id="sidebar" class="sidebar">
-        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
-        <a href="../index.html">Home</a>
-        <a href="../html/AboutMe.html">About</a>
-        <a href="../html/Contact.html">Contact</a>
-        <a href="/html/TikTakToe.html">Tic Tac Toe</a>
-        <a href="../html/tutorial.html">Fighting Game</a>
-        <a href="/html/MinecraftGalaxy.html">Minecraft Greek Gods</a>
-
-        <!-- Logout Button -->
-        <button class="LogoutBtn" onclick="window.location.href='/html/Logout.html'">
-            <div class="sign"><svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></div>
-            <div class="text">Logout</div>
-        </button>
-
-        <!-- Login Button -->
-        <button class="LoginBtn" onclick="window.location.href='/html/Login.html'">
-            <div class="sign"><svg viewBox="0 0 512 512"><path d="M217.9 105.9L340.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L217.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1L32 320c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM352 416l64 0c17.7 0 32-14.3 32-32l0-256c0-17.7-14.3-32-32-32l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l64 0c53 0 96 43 96 96l0 256c0 53-43 96-96 96l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"></path></svg></div>
-            <div class="text">Login</div>
-          </button>
-        
-    </div>
-    <div id="main">
-        <button class="openbtn" onclick="openNav()">☰ Menu</button>
-    </div>
-
-    <script src="../js/SidebarScript.js"></script>
-    <script src="../js/TimeDateScript.js"></script>
+    </main>
+    <footer class="wrap">© Julian Faller <a href="../html/Contact.html">Kontakt ↗</a></footer>
     <script src="../js/TikTakToe.js"></script>
-    
-</body>
+    <script src="../js/site.js"></script>
+  </body>
 </html>

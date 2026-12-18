@@ -1,115 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact</title>
-    <link rel="stylesheet" href="../css/SidebarStyle.css">
-    <link rel="stylesheet" href="../css/InputField.css">
-    <link rel="stylesheet" href="../css/datetime.css">
-
-    <style>
-        body {
-            display: flex;
-            flex-direction: column;
-            margin: 20px;
-            padding: 0;
-            height: 100vh; /* Höhe auf 100% der Ansichtshöhe setzen */
-            box-sizing: border-box;
-        }
-
-        h1 {
-            text-align: center;
-            margin: 20px auto;
-            background-color: white;
-            border-radius: 40px;
-            display: inline-block;
-            padding: 10px 20px;
-            box-shadow: 0 2px 9px rgba(0, 0, 0, 0.9);
-        }
-
-        .content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-top: 20px; /* Abstand zur Überschrift */
-        }
-
-        a {
-            text-decoration: none; /* Optional: Entfernt die Unterstreichung des Links */
-        }
-    </style>
-</head>
-<body>
-
-    <h1>Contact</h1>
-    <div class="content">
-        <!--...-->
-    </div>
-
-        <!--Date / Time-->
-    <div id="date" class="datetime"></div>
-    <div id="time" class="datetime"></div>
-
-        <!--Sidebar Button-->
-    <div id="sidebar" class="sidebar">
-        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
-        <a href="../index.html">Home</a>
-        <a href="../html/AboutMe.html">About</a>
-        <a href="/html/Contact.html">Contact</a>
-        <a href="../html/TikTakToe.html">Tic Tac Toe</a>
-        <a href="../html/tutorial.html">Fighting Game</a>
-        <a href="/html/MinecraftGalaxy.html">Minecraft Greek Gods</a>
-
-        <!-- Logout Button -->
-        <button class="LogoutBtn" onclick="window.location.href='/html/Logout.html'">
-            <div class="sign"><svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></div>
-            <div class="text">Logout</div>
-        </button>
-
-        <!-- Login Button -->
-        <button class="LoginBtn" onclick="window.location.href='/html/Login.html'">
-            <div class="sign"><svg viewBox="0 0 512 512"><path d="M217.9 105.9L340.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L217.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1L32 320c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM352 416l64 0c17.7 0 32-14.3 32-32l0-256c0-17.7-14.3-32-32-32l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l64 0c53 0 96 43 96 96l0 256c0 53-43 96-96 96l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"></path></svg></div>
-            <div class="text">Login</div>
-          </button>
-        
-    </div>
-    <div id="main">
-        <button class="openbtn" onclick="openNav()">☰ Menu</button>
-    </div>
-
-        <!--Input Fields-->
-    <div class="form-container">
-            <form action="https://formspree.io/f/mwpekjqr" method="POST">
-                <div class="input-group">
-                    <input type="text" id="firstName" name="firstName" class="input">
-                    <label for="firstName" class="label">First Name</label>
-                </div>
-
-                <div class="input-group">
-                    <input type="text" id="lastName" name="lastName" class="input">
-                    <label for="lastName" class="label">Last Name</label>
-                </div>
-
-                <div class="input-group">
-                    <input type="email" id="email" name="email" class="input">
-                    <label for="email" class="label">E-Mail</label>
-                </div>
-
-                <div class="input-group">
-                    <textarea id="message" name="message" class="input-bigger"></textarea>
-                    <label for="message" class="label">Message</label>
-                </div>
-
-                <button type="submit" class="input">Send</button>
-            </form>
-
-            <script src="../js/SidebarScript.js"></script>
-            <script src="../js/TimeDateScript.js"></script>
-    </div>
-    
-    
-
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kontakt · Julian Faller</title>
+    <link rel="stylesheet" href="../css/site.css" />
+  </head>
+  <body>
+    <main class="wrap inner narrow">
+      <a class="eyebrow" href="../index.html">Start</a>
+      <h1>Kontakt<span>.</span></h1>
+      <p class="lead">
+        Du hast eine Frage zu einem Projekt oder eine Idee für ein Spiel? Schreib mir gerne.
+      </p>
+      <form class="panel" action="https://formspree.io/f/mwpekjqr" method="post">
+        <div class="pair">
+          <label>Vorname<input name="firstName" autocomplete="given-name" /></label>
+          <label>Nachname<input name="lastName" autocomplete="family-name" /></label>
+        </div>
+        <label>E-Mail<input type="email" name="email" autocomplete="email" required /></label>
+        <label>Nachricht<textarea name="message" rows="5" required></textarea></label>
+        <button class="btn">Nachricht senden <i data-icon="arrow"></i></button>
+        <small>Deine Nachricht wird über Formspree verschickt.</small>
+      </form>
+    </main>
+    <footer class="wrap">© Julian Faller <a href="../html/Contact.html">Kontakt ↗</a></footer>
+    <script src="../js/site.js"></script>
+  </body>
 </html>
-

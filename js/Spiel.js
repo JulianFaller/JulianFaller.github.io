@@ -11,157 +11,157 @@ const gravity = 0.7
 const background = new Sprite({
   position: {
     x: 0,
-    y: 0
+    y: 0,
   },
-  imageSrc: '../img/background.png'
+  imageSrc: '../img/background.png',
 })
 
 const shop = new Sprite({
   position: {
     x: 600,
-    y: 128
+    y: 128,
   },
   imageSrc: '../img/shop.png',
   scale: 2.75,
-  framesMax: 6
+  framesMax: 6,
 })
 
 const player = new Fighter({
   position: {
     x: 200,
-    y: 0
+    y: 0,
   },
   velocity: {
     x: 0,
-    y: 0
+    y: 0,
   },
   offset: {
     x: 0,
-    y: 0
+    y: 0,
   },
   imageSrc: '../img/samuraiMack/Idle.png',
   framesMax: 8,
   scale: 2.5,
   offset: {
     x: 215,
-    y: 157
+    y: 157,
   },
   sprites: {
     idle: {
       imageSrc: '../img/samuraiMack/Idle.png',
-      framesMax: 8
+      framesMax: 8,
     },
     run: {
       imageSrc: '../img/samuraiMack/Run.png',
-      framesMax: 8
+      framesMax: 8,
     },
     jump: {
       imageSrc: '../img/samuraiMack/Jump.png',
-      framesMax: 2
+      framesMax: 2,
     },
     fall: {
       imageSrc: '../img/samuraiMack/Fall.png',
-      framesMax: 2
+      framesMax: 2,
     },
     attack1: {
       imageSrc: '../img/samuraiMack/Attack1.png',
-      framesMax: 6
+      framesMax: 6,
     },
     takeHit: {
       imageSrc: '../img/samuraiMack/Take Hit - white silhouette.png',
-      framesMax: 4
+      framesMax: 4,
     },
     death: {
       imageSrc: '../img/samuraiMack/Death.png',
-      framesMax: 6
-    }
+      framesMax: 6,
+    },
   },
   attackBox: {
     offset: {
       x: 100,
-      y: 50
+      y: 50,
     },
     width: 160,
-    height: 50
-  }
+    height: 50,
+  },
 })
 
 const enemy = new Fighter({
   position: {
     x: 730,
-    y: 100
+    y: 100,
   },
   velocity: {
     x: 0,
-    y: 0
+    y: 0,
   },
   color: 'blue',
   offset: {
     x: -50,
-    y: 0
+    y: 0,
   },
   imageSrc: '../img/kenji/Idle.png',
   framesMax: 4,
   scale: 2.5,
   offset: {
     x: 215,
-    y: 167
+    y: 167,
   },
   sprites: {
     idle: {
       imageSrc: '../img/kenji/Idle.png',
-      framesMax: 4
+      framesMax: 4,
     },
     run: {
       imageSrc: '../img/kenji/Run.png',
-      framesMax: 8
+      framesMax: 8,
     },
     jump: {
       imageSrc: '../img/kenji/Jump.png',
-      framesMax: 2
+      framesMax: 2,
     },
     fall: {
       imageSrc: '../img/kenji/Fall.png',
-      framesMax: 2
+      framesMax: 2,
     },
     attack1: {
       imageSrc: '../img/kenji/Attack1.png',
-      framesMax: 4
+      framesMax: 4,
     },
     takeHit: {
       imageSrc: '../img/kenji/Take hit.png',
-      framesMax: 3
+      framesMax: 3,
     },
     death: {
       imageSrc: '../img/kenji/Death.png',
-      framesMax: 7
-    }
+      framesMax: 7,
+    },
   },
   attackBox: {
     offset: {
       x: -170,
-      y: 50
+      y: 50,
     },
     width: 170,
-    height: 50
-  }
+    height: 50,
+  },
 })
 
 console.log(player)
 
 const keys = {
   a: {
-    pressed: false
+    pressed: false,
   },
   d: {
-    pressed: false
+    pressed: false,
   },
   ArrowRight: {
-    pressed: false
+    pressed: false,
   },
   ArrowLeft: {
-    pressed: false
-  }
+    pressed: false,
+  },
 }
 
 decreaseTimer()
@@ -220,7 +220,7 @@ function animate() {
   if (
     rectangularCollision({
       rectangle1: player,
-      rectangle2: enemy
+      rectangle2: enemy,
     }) &&
     player.isAttacking &&
     player.framesCurrent === 4
@@ -228,9 +228,7 @@ function animate() {
     enemy.takeHit()
     player.isAttacking = false
 
-    gsap.to('#enemyHealth', {
-      width: enemy.health + '%'
-    })
+    document.getElementById('enemyHealth').style.width = enemy.health + '%'
   }
 
   // if player misses
@@ -242,7 +240,7 @@ function animate() {
   if (
     rectangularCollision({
       rectangle1: enemy,
-      rectangle2: player
+      rectangle2: player,
     }) &&
     enemy.isAttacking &&
     enemy.framesCurrent === 2
@@ -250,9 +248,7 @@ function animate() {
     player.takeHit()
     enemy.isAttacking = false
 
-    gsap.to('#playerHealth', {
-      width: player.health + '%'
-    })
+    document.getElementById('playerHealth').style.width = player.health + '%'
   }
 
   // if player misses
@@ -268,73 +264,40 @@ function animate() {
 
 // Checken ob die Spieler auf dem Boden sind
 function isOnGround(sprite) {
-  const bottomY = sprite.position.y + sprite.height;
+  const bottomY = sprite.position.y + sprite.height
   // Überprüfen, ob das untere Ende des Sprites den Boden erreicht hat (-110 weil man das untere Ende des Bodens noch bedenken muss)
-  return bottomY >= canvas.height - 100;
+  return bottomY >= canvas.height - 100
 }
 
 // Set the interval to 60 FPS (1000ms / 60)
-setInterval(animate, 1000 / 60);
+const frameTimer = setInterval(animate, 1000 / 60)
 
+function pressKey(key) {
+  const fighter = key.startsWith('Arrow') ? enemy : player
+  if (fighter.dead || timer === 0) return
+  if (Object.hasOwn(keys, key)) {
+    keys[key].pressed = true
+    fighter.lastKey = key
+  } else if (key === 'w' || key === 'ArrowUp') {
+    if (isOnGround(fighter)) fighter.velocity.y = -20
+  } else if (key === 's' || key === 'ArrowDown') {
+    fighter.attack()
+  }
+}
+function releaseKey(key) {
+  if (Object.hasOwn(keys, key)) keys[key].pressed = false
+}
 window.addEventListener('keydown', (event) => {
-  if (!player.dead) {
-    switch (event.key) {
-      case 'd':
-        keys.d.pressed = true
-        player.lastKey = 'd'
-        break
-      case 'a':
-        keys.a.pressed = true
-        player.lastKey = 'a'
-        break
-      case 'w':
-        while(isOnGround(player)){
-          player.velocity.y = -20
-          break } break
-      case 's':
-        player.attack()
-        break
-    }
-  }
-
-  if (!enemy.dead) {
-    switch (event.key) {
-      case 'ArrowRight':
-        keys.ArrowRight.pressed = true
-        enemy.lastKey = 'ArrowRight'
-        break
-      case 'ArrowLeft':
-        keys.ArrowLeft.pressed = true
-        enemy.lastKey = 'ArrowLeft'
-        break
-      case 'ArrowUp':
-        while(isOnGround(enemy)){
-          enemy.velocity.y = -20
-          break } break
-      case 'ArrowDown':
-        enemy.attack()
-        break
-    }
-  }
+  if (event.key.startsWith('Arrow')) event.preventDefault()
+  pressKey(event.key)
 })
+window.addEventListener('keyup', (event) => releaseKey(event.key))
+window.addEventListener('blur', () => Object.keys(keys).forEach(releaseKey))
 
-window.addEventListener('keyup', (event) => {
-  switch (event.key) {
-    case 'd':
-      keys.d.pressed = false
-      break
-    case 'a':
-      keys.a.pressed = false
-      break
+for (const button of document.querySelectorAll('.pad button')) {
+  button.onpointerdown = (event) => {
+    button.setPointerCapture(event.pointerId)
+    pressKey(button.dataset.key)
   }
-
-  // enemy keys
-  switch (event.key) {
-    case 'ArrowRight':
-      keys.ArrowRight.pressed = false
-      break
-    case 'ArrowLeft':
-      keys.ArrowLeft.pressed = false
-      break
-  }
-})
+  button.onlostpointercapture = () => releaseKey(button.dataset.key)
+}

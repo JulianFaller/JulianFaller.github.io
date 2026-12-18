@@ -1,154 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AboutMe</title>
-    <link rel="stylesheet" href="../css/SidebarStyle.css">
-    <link rel="stylesheet" href="../css/datetime.css">
-    <style>
-        body {
-            display: flex;
-            flex-direction: column;
-            margin: 20px;
-            padding: 0;
-            height: 100vh; /* set to 100% hight of the page */
-            box-sizing: border-box;
-            background-image: url(../img/main-wallpaper.jpg);
-            background-size: cover;
-        }
-
-        h1 {
-            text-align: center;
-            margin: 20px auto;
-            background-color: white;
-            border-radius: 40px;
-            display: inline-block;
-            padding: 10px 20px;
-            box-shadow: 0 2px 9px rgba(0, 0, 0, 0.9);
-        }
-
-        .content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        a {
-            text-decoration: none; /* Optional: Entfernt die Unterstreichung des Links */
-        }
-
-
-        .portrait {
-        display: block;
-        width: 200px; /* Breite des Bildes, hier auf 200px gesetzt */
-        height: auto; /* Höhe des Bildes wird automatisch angepasst, um die Proportionen beizubehalten */
-        border-radius: 20%; /* Macht das Bild rund */
-        margin: 0 auto; /* Zentriert das Bild horizontal */
-        box-shadow:  0 2px 9px rgba(0, 0, 0, 0.9);
-        }
-
-        .info-box {
-            background: #fafafa; /* Background color of the box */
-            border: 1px solid #ddd; /* Border of the box */
-            border-radius: 5px; /* Rounded corners */
-            padding: 15px; /* Padding inside the box */
-            margin-top: 20px; /* Space to the next thing on top */
-            box-shadow: 0 2px 9px rgba(0, 0, 0, 0.9); /* Shadow around the Box */
-        }
-
-        .info-box h3 {
-            margin-top: 0; /* Removes top margin for headings inside the box */
-            margin-bottom: 10px; /* Space between heading and paragraph */
-        }
-
-        .info-box p {
-            margin: 0; /* Removes default margin of paragraph */
-        }
-
-        
-    
-
-
-    </style>
-</head>
-<body>
-
-    <h1>About Me</h1>
-    <div class="content">
-        <!--...-->
-    </div>
-
-        <!--Date / Time-->
-    <div id="date" class="datetime"></div>
-    <div id="time" class="datetime"></div>
-    
-        <!--Sidebar Button-->
-    <div id="sidebar" class="sidebar">
-        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
-        <a href="../index.html">Home</a>
-        <a href="/html/AboutMe.html">About</a>
-        <a href="../html/Contact.html">Contact</a>
-        <a href="../html/TikTakToe.html">Tic Tac Toe</a>
-        <a href="../html/tutorial.html">Fighting Game</a>
-        <a href="/html/MinecraftGalaxy.html">Minecraft Greek Gods</a>
-        
-        <!-- Logout Button -->
-        <button class="LogoutBtn" onclick="window.location.href='/html/Logout.html'">
-            <div class="sign"><svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></div>
-            <div class="text">Logout</div>
-        </button>
-
-        <!-- Login Button -->
-        <button class="LoginBtn" onclick="window.location.href='/html/Login.html'">
-            <div class="sign"><svg viewBox="0 0 512 512"><path d="M217.9 105.9L340.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L217.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1L32 320c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM352 416l64 0c17.7 0 32-14.3 32-32l0-256c0-17.7-14.3-32-32-32l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l64 0c53 0 96 43 96 96l0 256c0 53-43 96-96 96l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"></path></svg></div>
-            <div class="text">Login</div>
-          </button>
-        
-    </div>
-    <div id="main">
-        <button class="openbtn" onclick="openNav()">☰ Menu</button>
-    </div>
-
-    <img src="/img/Profilbild.jpg" alt="Julian Faller" class="portrait">
-
-            <div class="info-box">
-                <h3>Hi, I’m Julian Faller,</h3>
-                <p>I’m a Computer Science student, and on my website, I showcase a collection of small projects that I’ve created myself.</p>
-            </div>            
-            <div class="info-box">
-                <h3>My Background</h3>
-                <p>I began my educational journey at Wutach Elementary School, followed by Bonndorf Secondary School, and then the Technical High School in Donaueschingen. Currently, I am studying Computer Science at Furtwangen University.</p>
-            </div>
-            
-            <div class="info-box">
-                <h3>My Skills</h3>
-                <p>I have solid knowledge in C++, Java, and network technology, as well as extensive hardware technical expertise.</p>
-            </div>
-
-            <div class="info-box">
-                <h3>How I got into Computer Science</h3>
-                <p>My interest in computer science was sparked by my father, who works as a system administrator. Early exposure to the field helped me develop a passion for technology.</p>
-            </div>
-
-            <div class="info-box">
-                <h3>My Motivation and Goals</h3>
-                <p>I don’t have a specific career goal yet, but I aim for a secure and fulfilling job. I am motivated by seeing progress and results from my work.</p>
-            </div>
-
-            <div class="info-box">
-                <h3>Hobbies</h3>
-                <p>In my free time, I enjoy playing soccer, going skiing, and going to the gym.</p>
-            </div>
-
-            <div class="info-box">
-                <h3>Contact</h3>
-                <p>If you have any questions or just want to get in touch, you can <a href="/html/Contact.html">contact me here</a>.</p>
-            </div>
-        </section>
-</body>
-
-<script src="../js/SidebarScript.js"></script>
-<script src="../js/TimeDateScript.js"></script>
-
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Über mich · Julian Faller</title>
+    <link rel="stylesheet" href="../css/site.css" />
+  </head>
+  <body>
+    <main class="wrap inner">
+      <a class="eyebrow" href="../index.html">Start</a>
+      <h1>Über mich<span>.</span></h1>
+      <div class="split">
+        <img class="portrait" src="../img/Profilbild.jpg" alt="Julian Faller" />
+        <article>
+          <h2>Hi, ich bin Julian.</h2>
+          <p class="lead">
+            Ich studiere Informatik an der Hochschule Furtwangen. Hier zeige ich dir, was ich neben
+            dem Studium programmiere.
+          </p>
+          <h3>Mein Weg zur Informatik</h3>
+          <p>
+            Mein Vater ist Systemadministrator. Durch ihn habe ich schon früh entdeckt, wie viel
+            Spaß mir Technik macht. Nach der Grundschule in Wutach und der weiterführenden Schule in
+            Bonndorf ging ich aufs Technische Gymnasium in Donaueschingen.
+          </p>
+          <h3>Was mich antreibt</h3>
+          <p>
+            Ich arbeite mit C++ und Java und kenne mich mit Netzwerktechnik und Hardware aus. Am
+            meisten motiviert mich, wenn ich Fortschritte direkt sehen kann, etwa wenn sich eine
+            Spielfigur zum ersten Mal steuern lässt.
+          </p>
+          <p>
+            Beruflich lasse ich mir noch offen, wohin es geht. Mir ist wichtig, dass mir die Arbeit
+            langfristig Freude und Sicherheit gibt.
+          </p>
+          <h3>Abseits vom Bildschirm</h3>
+          <p>In meiner Freizeit spiele ich Fußball, fahre Ski oder trainiere im Fitnessstudio.</p>
+          <div class="actions">
+            <a class="btn" href="Contact.html">Schreib mir <i data-icon="arrow"></i></a>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer class="wrap">© Julian Faller <a href="../html/Contact.html">Kontakt ↗</a></footer>
+    <script src="../js/site.js"></script>
+  </body>
 </html>
