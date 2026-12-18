@@ -14,7 +14,8 @@
           <div class="eyebrow">Hi, ich bin</div>
           <h1>Julian Faller<span>.</span></h1>
           <p>
-            Ich studiere Informatik in Furtwangen und entwickle kleine Spiele, Mods und Webtools.
+            Ich studiere Informatik in Furtwangen und entwickle Spiele für den Browser und Mods für
+            Minecraft.
           </p>
           <div class="actions">
             <a class="btn" href="#projekte">Projekte entdecken <i data-icon="down"></i></a>
@@ -32,42 +33,64 @@
           </div>
         </div>
       </section>
-      <section class="wrap projects" id="projekte">
-        <div class="heading">
+      <div class="wrap projects" id="projekte">
+        <section id="spiele">
           <h2>
             <svg width="35" viewBox="0 0 11 8" fill="currentColor" aria-hidden="true">
               <path
                 fill-rule="evenodd"
                 d="M2 0h1v1H2zm6 0h1v1H8zM3 1h1v1H3zm4 0h1v1H7zM2 2h7v1h1v1h1v3h-1V5H9v2H2V5H1v2H0V4h1V3h1zm1 2v1h1V4zm4 0v1h1V4zM1 7h2v1H1zm7 0h2v1H8z"
               /></svg
-            >Projekte
+            >Website-Spiele
           </h2>
-          <div class="filters" role="group" aria-label="Projekte filtern">
-            <button aria-pressed="true">Alle</button>
-            <button aria-pressed="false">Spiele</button>
-            <button aria-pressed="false">Mods</button>
-            <button aria-pressed="false">Tools</button>
+          <div class="grid">
+            <a class="card" href="html/tutorial.html">
+              <div class="art fight" aria-hidden="true"><span></span><span></span></div>
+              <h3>Samurai Duel<i data-icon="arrow"></i></h3>
+              <p>Samurai-Kampf</p>
+            </a>
+
+            <a class="card" href="html/TikTakToe.html">
+              <div class="art tic" aria-hidden="true"><b>×</b><b>○</b></div>
+              <h3>Tic Tac Toe<i data-icon="arrow"></i></h3>
+              <p>Drei in einer Reihe</p>
+            </a>
           </div>
-        </div>
-        <div class="grid">
-          <a class="card" data-type="Spiele" href="html/tutorial.html">
-            <div class="art fight" aria-hidden="true"><span></span><span></span></div>
-            <h3>Samurai Duel<i data-icon="arrow"></i></h3>
-          </a>
-          <a class="card" data-type="Mods" href="html/MinecraftGalaxy.html">
-            <div class="art olymp" aria-hidden="true"></div>
-            <h3>Olymp<i data-icon="arrow"></i></h3>
-          </a>
-          <a class="card" data-type="Spiele" href="html/TikTakToe.html">
-            <div class="art tic" aria-hidden="true"><b>×</b><b>○</b></div>
-            <h3>Tic Tac Toe<i data-icon="arrow"></i></h3>
-          </a>
-          <a class="card" data-type="Tools" href="html/WaehrungsRechner.html">
-            <div class="art money" aria-hidden="true"><b>€</b><b>$</b></div>
-            <h3>Währungsrechner<i data-icon="arrow"></i></h3>
-          </a>
-        </div>
-      </section>
+        </section>
+        <section id="mods">
+          <h2>
+            <svg
+              width="35"
+              viewBox="0 0 32 32"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M16 2 30 9v14l-14 7-14-7V9zM2 9l14 7 14-7M16 16v14" />
+              <path fill="currentColor" stroke="none" d="M2 9l14-7 14 7-14 7z" /></svg
+            >Minecraft-Mods
+          </h2>
+          <div class="grid">
+            <a class="card" href="html/GreekGods.html">
+              <div class="art olymp" aria-hidden="true"></div>
+              <h3>Olymp<i data-icon="arrow"></i></h3>
+              <p>Mod &amp; Modpack</p>
+            </a>
+            <a class="card" href="html/Galaxy.html">
+              <div class="art galaxy" aria-hidden="true"></div>
+              <h3>Minecraft Galaxy<i data-icon="arrow"></i></h3>
+              <p>Original-Modpack</p>
+            </a>
+            <a class="card" href="html/REAP.html">
+              <div class="art reap" aria-hidden="true"></div>
+              <h3>REAP<i data-icon="arrow"></i></h3>
+              <p>Zombie-Apokalypse</p>
+            </a>
+          </div>
+        </section>
+      </div>
     </main>
     <footer class="wrap">© Julian Faller <a href="html/Contact.html">Kontakt ↗</a></footer>
     <script src="js/landscape.js"></script>

@@ -18,7 +18,9 @@ document.body.insertAdjacentHTML(
 <header><div class="wrap bar">
 <a class="logo" href="${start}" aria-label="Julian Faller – Startseite"><svg viewBox="0 0 49 32" width="49" fill="currentColor"><path d="M5 1h16v25h-5v5H5v-5H0v-8h7v7h7V7H5zM25 1h23v6H32v6h12v6H32v12h-7z"/></svg></a>
 <nav id="links">
-<a href="${start}">Start</a><a href="${home ? '' : start}#projekte">Projekte</a>
+<a href="${start}">Start</a>
+<a href="${home ? '' : start}#spiele">Website-Spiele</a>
+<a href="${home ? '' : start}#mods">Minecraft-Mods</a>
 <a href="${root}html/AboutMe.html">Über mich</a><a href="${root}html/Contact.html">Kontakt</a>
 </nav>
 <div class="tools"><button class="clock" aria-label="Datum anzeigen" aria-controls="calendar" aria-expanded="false"><time></time></button><div id="calendar" hidden></div>
@@ -62,15 +64,11 @@ for (const link of document.querySelectorAll('nav a')) {
 }
 document.querySelectorAll('[data-icon]').forEach((el) => (el.innerHTML = icon(el.dataset.icon)))
 if (home) {
-  for (const button of document.querySelectorAll('[aria-pressed]')) {
+  for (const button of document.querySelectorAll('.modes button')) {
     button.onclick = () => {
       for (const sibling of button.parentElement.children)
         sibling.setAttribute('aria-pressed', sibling === button)
-      if (button.title) drawLandscape(button.title)
-      else
-        for (const card of document.querySelectorAll('.card')) {
-          card.hidden = button.textContent !== 'Alle' && button.textContent !== card.dataset.type
-        }
+      drawLandscape(button.title)
     }
   }
 }
